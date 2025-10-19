@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1038014885453",
+    "project_id": "nodedemo5-bd1aa",
+    "storage_bucket": "nodedemo5-bd1aa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1038014885453:android:e104d1d6921ed226be7604",
+        "android_client_info": {
+          "package_name": "com.NodeDemo5"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjxd2aMt318s9j81SehCg7YkxNOLPYmvU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

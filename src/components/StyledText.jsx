@@ -1,0 +1,15 @@
+import { Text } from 'react-native'
+import { useMMKVBoolean } from 'react-native-mmkv'
+
+
+const StyledText = ({ className, value }) => {
+    const [darkmode, setDarkMode] = useMMKVBoolean('darkmode')
+
+    return (
+        <Text className={` ${className} ${darkmode ? 'text-white' : 'text-black'}`}>
+            {value}</Text>
+    )
+}
+
+export default StyledText
+
