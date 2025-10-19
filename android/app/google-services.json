@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "1038014885453",
-    "project_id": "nodedemo5-bd1aa",
-    "storage_bucket": "nodedemo5-bd1aa.firebasestorage.app"
+    "project_id": "e-commerce-bd1aa",
+    "storage_bucket": "e-commerce-bd1aa.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:1038014885453:android:e104d1d6921ed226be7604",
         "android_client_info": {
-          "package_name": "com.NodeDemo5"
+          "package_name": "com.e-commerce"
         }
       },
       "oauth_client": [],

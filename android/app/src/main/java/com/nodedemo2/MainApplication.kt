@@ -1,4 +1,4 @@
-package com.NodeDemo5
+package com.e-commerce
 
 import android.app.Application
 import com.facebook.react.PackageList

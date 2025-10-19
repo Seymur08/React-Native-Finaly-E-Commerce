@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "NodeDemo5.app"
-               BlueprintName = "NodeDemo5"
-               ReferencedContainer = "container:NodeDemo5.xcodeproj">
+               BuildableName = "e-commerce.app"
+               BlueprintName = "e-commerce"
+               ReferencedContainer = "container:e-commerce.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "NodeDemo5Tests.xctest"
-               BlueprintName = "NodeDemo5Tests"
-               ReferencedContainer = "container:NodeDemo5.xcodeproj">
+               BuildableName = "e-commerceTests.xctest"
+               BlueprintName = "e-commerceTests"
+               ReferencedContainer = "container:e-commerce.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "NodeDemo5.app"
-            BlueprintName = "NodeDemo5"
-            ReferencedContainer = "container:NodeDemo5.xcodeproj">
+            BuildableName = "e-commerce.app"
+            BlueprintName = "e-commerce"
+            ReferencedContainer = "container:e-commerce.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "NodeDemo5.app"
-            BlueprintName = "NodeDemo5"
-            ReferencedContainer = "container:NodeDemo5.xcodeproj">
+            BuildableName = "e-commerce.app"
+            BlueprintName = "e-commerce"
+            ReferencedContainer = "container:e-commerce.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

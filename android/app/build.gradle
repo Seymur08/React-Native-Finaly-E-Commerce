@@ -79,9 +79,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.NodeDemo5"
+    namespace "com.e-commerce"
     defaultConfig {
-        applicationId "com.NodeDemo5"
+        applicationId "com.e-commerce"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
