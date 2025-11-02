@@ -8,10 +8,7 @@ const StyledView = ({ children }) => {
     const [darkmode, setDarkMode] = useMMKVBoolean('darkmode')
 
     return (
-        // <View className={`${darkmode ? 'bg-black-800' : "bg-white-800"}`}>
-        //     {children}
-        // </View>
-        <View className={`${darkmode ? 'bg-slate-800' : "bg-white"}`} >
+        <View className={`${darkmode ? 'bg-slate-800' : "bg-white"} flex-1`} >
             {children}
         </View>
     )

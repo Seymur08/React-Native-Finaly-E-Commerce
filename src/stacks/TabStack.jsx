@@ -5,16 +5,13 @@ const Tab = createBottomTabNavigator();
 import { StyleSheet, View } from 'react-native'
 import HomeStack from './HomeStack';
 import ProfileStack from './ProfileStack';
-
-// import { View, Platform } from 'react-native';
-import { useLinkBuilder } from '@react-navigation/native';
-import { Text, PlatformPressable } from '@react-navigation/elements';
 import HomeActive from "../assets/icons/houseActive.svg";
 import Home from "../assets/icons/house.svg";
 import UserActive from "../assets/icons/userActive.svg";
 import User from "../assets/icons/user.svg";
-
-
+import Notificationcreen from './NotificationStack.jsx'
+import FavouritesStack from './FavouritesStack.jsx'
+import { Icons } from '../assets/icons/index.js';
 
 const TabStack = () => {
     return (
@@ -30,6 +27,16 @@ const TabStack = () => {
                     tabBarIcon: ({ focused }) => focused ? <HomeActive /> : <Home />
 
                 }} name="Home" component={HomeStack} />
+            <Tab.Screen
+                options={{
+                    tabBarIcon: ({ focused }) => focused ? <Icons.ActivenNotification /> : <Icons.Notification />
+
+                }} name="Notifications" component={Notificationcreen} />
+            <Tab.Screen
+                options={{
+                    tabBarIcon: ({ focused }) => focused ? <Icons.ActivaFavourites /> : <Icons.Favourites />
+
+                }} name="Favourites" component={FavouritesStack} />
             <Tab.Screen
                 options={{
                     tabBarIcon: ({ focused }) => focused ? <UserActive /> : <User />

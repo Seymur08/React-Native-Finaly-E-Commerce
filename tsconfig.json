@@ -5,7 +5,7 @@
     "**/*.tsx",
     "nativewind-env.d.ts",
     "src/screens/Home/HomePage.jsx"
-  ],
+, "src/screens/OnBoarding/SplashScreen.jsx"  ],
   "exclude": [
     "**/node_modules",
     "**/Pods"

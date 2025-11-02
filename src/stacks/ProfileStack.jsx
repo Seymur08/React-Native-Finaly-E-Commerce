@@ -1,13 +1,12 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-// import HomePage from '../screens/HomePage.jsx'
-import Profile from '../screens/Profile.tsx'
+import ProfileScreen from '../screens/ProfileScreen.tsx'
 
 const Stack = createNativeStackNavigator();
 
 const ProfileStack = () => {
     return (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="ProfileScreen" component={Profile} />
+            <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
         </Stack.Navigator>
     )
 }

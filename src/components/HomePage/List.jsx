@@ -13,8 +13,6 @@ const List = ({ data, title }) => {
     return (
         <>
             <StyledText value={title} className='ml-4 mb-2 mt-5 text-2xl text-yellow-100 font-pippins-bold' />
-            {/* <Link screen='DetailsScreen' className='ml-[20px]'>Go to details</Link> */}
-
 
             <FlatList contentContainerStyle={{ padding: 10 }} horizontal data={data} showsHorizontalScrollIndicator={true} renderItem={({ item }) => (
                 <TouchableOpacity onPress={() => {

@@ -1,127 +1,171 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity } from 'react-native'
-import React, { useEffect } from 'react'
-import List from '../../components/HomePage/List.jsx'
-import Banner from '../../components/HomePage/Banner.jsx'
-import { Link } from '@react-navigation/native'
-import { useMMKVBoolean } from 'react-native-mmkv';
-import StyledView from '../../components/StyledView.jsx'
-import DarkModeToggle from '../../components/DarkModeToggle.jsx'
-import api from "../../utils/axios.js"
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { useFocusEffect } from '@react-navigation/native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { useNavigation } from "@react-navigation/native";
+import { Icons } from '../../assets/icons/index.js'
+import Category from '../../components/HomePage/Category.jsx'
+import ShowProductsList from '../../components/HomePage/ShowProductsList.jsx'
+import SearchProducts from '../../components/HomePage/SearchProducts.jsx'
+import SearchBar from '../../components/HomePage/SearchBar.jsx'
 
+
+
+import { AddToFavorites, DeleteFavorites, getAllFavorites, getAllNewProducts, getAllProducts, GetCategory } from "../../api/productApi.js";
 
 
 const HomePage = () => {
 
+    const [searchtext, setSearchText] = useState('');
 
-    const categories = [
-        {
-            id: 1,
-            title: 'All',
+    const [filtercategory, setFilterCategory] = useState([]);
 
-        },
-        {
-            id: 2,
-            title: 'Tech',
-        },
-        {
-            id: 3,
-            title: 'Sports',
-        },
-        {
-            id: 4,
-            title: 'Food',
-        },
-        {
-            id: 5,
-            title: 'Movies',
-        },
-        {
-            id: 6,
-            title: 'Fashion',
-        },
-        {
-            id: 7,
-            title: 'Books',
-        },
-    ]
+    const [products, setProducts] = useState([]);
+
+    const [productsnew, setProductsNew] = useState([]);
+
+    const [allFavorites, setAllFavorites] = useState([]);
+
+    const navigation = useNavigation();
 
 
+    // new products
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const newproducts = await getAllNewProducts();
+                setProductsNew(newproducts);
+            } catch (error) {
+                console.log("Error fetching productsnew:", error);
+            }
+        };
 
-    const products = [
-        {
-            id: 1,
-            title: 'Macbook Pro',
-            category: 'Tech',
-            image:
-                'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMq=80',
-            price: 1999
-        },
-        {
-            id: 2,
-            title: 'Iphone 14 Pro',
-            category: 'Tech',
-            image: 'https://m.media-amazon.com/images/I/61HHS0HrjpL._UF1000,1000_QL80_.jpg',
-            price: 999
-        },
-        {
-            id: 3,
-            title: 'Football',
-            category: 'Sports',
-            image: 'https://contents.mediadecathlon.com/p2154018/k$62eddd5da1ca0c3add68b47c60eee952/football- size - 5 - first - kick -for-kids - ages - to - 12 - years - yellow.jpg',
-            price: 49
-        },
-        {
-            id: 4,
-            title: 'Pizza',
-            category: 'Food',
-            image:
-                'https://www.tasteofhome.com/wp-content/uploads/2018/01/Homemade-Pizza_EXPS_FT23_376_EC_120123_3.jpg',
-            price: 19
-        },
-    ]
+        fetchProducts();
+    }, []);
 
-    const fetchData = async () => {
-        try {
-            const res = await api.get('/users')
-            console.log(res.data)
-        } catch (error) {
-            console.log("res.data : ", error)
-        }
+
+    // all products
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const allproducts = await getAllProducts();
+                setProducts(allproducts.products);
+            } catch (error) {
+                console.log("Error fetching products:", error);
+            }
+        };
+
+        fetchProducts();
+
+    }, []);
+
+    const SearchCategory = async (category) => {
+        const fetchProducts = async () => {
+            try {
+                const searchCategory = await GetCategory(category);
+                setFilterCategory(searchCategory);
+            } catch (error) {
+                console.log("Error fetching products:", error);
+            }
+        };
+
+        fetchProducts();
     }
 
-    useEffect(() => {
-        fetchData();
-    }, [])
+
+
+    const handleAddToFavorites = async (productId) => {
+
+        const fetchProducts = async () => {
+            try {
+
+                const isAlreadyFav = allFavorites.some(fav => fav.id === productId);
+
+                if (isAlreadyFav) {
+                    await DeleteFavorites(productId);
+                    setAllFavorites(prev => prev.filter(fav => fav.id !== productId));
+                } else {
+                    await AddToFavorites(productId);
+                    const product = products.find(p => p._id === productId) || productsnew.find(p => p._id === productId);
+                    setAllFavorites(prev => [...prev, { id: productId, ...product }]);
+                }
+
+                const updatedFavorites = await getAllFavorites();
+                setAllFavorites(updatedFavorites);
+
+
+            } catch (error) {
+                console.log("product not found", error);
+            }
+        };
+
+        fetchProducts();
+
+    }
+
+    useFocusEffect(
+        useCallback(() => {
+            const fetchFavorites = async () => {
+                try {
+                    const allFavorites = await getAllFavorites();
+                    setAllFavorites(allFavorites);
+                } catch (error) {
+                    console.log("Error fetching favorites:", error);
+                }
+            };
+            fetchFavorites();
+        }, [])
+    );
 
 
     return (
+        <SafeAreaView className="flex-1 ">
+            <ScrollView showsVerticalScrollIndicator={false} className="px-4">
 
-        <StyledView>
-            <ScrollView showsVerticalScrollIndicator={true}>
+                {/* Header */}
+                {searchtext.length <= 0 &&
+                    <View className="flex-row justify-between items-center mt-2 mb-4">
+                        <Text className="text-4xl font-extrabold text-purple-600">
+                            <Text className="text-purple-600">Sh</Text>
+                            <Text className="text-purple-400">op</Text>
+                            <Text className="text-lime-400">.</Text>
+                        </Text>
 
-                <DarkModeToggle />
-                <Banner />
-
-                <Link screen='DiscounteditemsScreen' className=' ml-[10px] mb-[10px] underline'>see disconnected products</Link>
-
-                <ScrollView horizontal showsHorizontalScrollIndicator={true}>
-                    {categories.map((item) => (
                         <TouchableOpacity
-                            key={item.id} className='p-4 w-[90px] h-[auto] bg-blue-400 rounded-[10px]  m-2 flex items-center  mt-5 ml-5' >
-                            <Text className='text-white' >{item.title}</Text>
-                        </TouchableOpacity>
-                    ))}
-                </ScrollView>
+                            onPress={() => navigation.navigate("BasketScreen")}
 
-                <List data={products} title="Progucts" />
-                <List data={products} title="Blogs" />
+                            className="p-4 rounded-full bg-[#8E6CEF]">
+                            <Icons.Basket />
+                        </TouchableOpacity>
+
+                    </View>}
+
+                {/* Search */}
+                <SearchBar searchtext={searchtext} setSearchText={setSearchText} SearchCategory={SearchCategory} />
+
+                {searchtext.length > 0 ?
+                    (
+                        <SearchProducts products={filtercategory} />
+                    ) : (
+                        <>
+                            {/* Categories */}
+                            < Category products={products} />
+
+                            {/* New In */}
+                            <ShowProductsList products={productsnew} isFavorites={allFavorites} onAddToFavorites={handleAddToFavorites} title={"New In"} />
+
+                            {/* All Products */}
+                            <ShowProductsList products={products} isFavorites={allFavorites} onAddToFavorites={handleAddToFavorites} title={"All Products"} />
+                        </>
+                    )}
 
             </ScrollView>
-        </StyledView>
+
+        </SafeAreaView >
 
     )
 }
 
+
 export default HomePage
 
-const styles = StyleSheet.create({})

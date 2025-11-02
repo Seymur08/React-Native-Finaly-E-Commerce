@@ -21,6 +21,14 @@ import messaging, { AuthorizationStatus } from '@react-native-firebase/messaging
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import Loading from "./src/components/Loading.jsx"
 import OnBoarding from "./src/components/OnBoarding.jsx"
+import SplashScreen from "./src/screens/OnBoarding/SplashScreen.jsx"
+import LoginScreen from "./src/screens/Auth/LoginScreen.jsx"
+import { Text } from "react-native-svg";
+import StyledView from "./src/components/StyledView.jsx";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+
 
 
 function App() {
@@ -30,6 +38,8 @@ function App() {
   const { i18n } = useTranslation();
 
   const [selectedLanguage, setSelectedLanguage] = useMMKVObject("selectedLanguage")
+
+  const [showSplash, setShowSplash] = useState(true);
 
 
   useEffect(() => {
@@ -64,6 +74,21 @@ function App() {
     const unsubscribe = messaging().onMessage(async remoteMessage => {
       console.log('📩 Foreground message received:', remoteMessage);
 
+      const newNotification = {
+        id: Date.now(),
+        title: remoteMessage.notification?.title || "New Notification",
+        text: remoteMessage.notification?.body || "there is a message",
+        unread: true,
+      };
+
+      // 🔹 Köhnə bildirişləri götür
+      const existing = await AsyncStorage.getItem('notifications');
+      const parsed = existing ? JSON.parse(existing) : [];
+
+      // 🔹 Yeni bildirişi əlavə et
+      const updated = [newNotification, ...parsed];
+      await AsyncStorage.setItem('notifications', JSON.stringify(updated));
+
       // Show local notification
       await notifee.displayNotification({
         title: remoteMessage.notification?.title || 'Foreground Notification',
@@ -80,9 +105,19 @@ function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      {/* <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} /> */}
       {/* <AppContent /> */}
-      <OnBoarding />
+
+      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+
+      {showSplash ? (
+        <SplashScreen onFinish={() => setShowSplash(false)} />
+      ) : (
+        // <AppContent />
+        // <LoginScreen />
+        <Navigator />
+      )}
+      {/* <OnBoarding /> */}
     </SafeAreaProvider>
   );
 }
@@ -106,6 +141,9 @@ function AppContent() {
       {loading ? <Loading /> : null}
       <Navigator />
     </View>
+    // <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+    //   <Text>Ana səhifə başladı 🚀</Text>
+    // </View>
   );
 }
 

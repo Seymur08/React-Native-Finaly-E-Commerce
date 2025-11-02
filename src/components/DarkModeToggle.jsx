@@ -8,8 +8,10 @@ const DarkModeToggle = () => {
     return (
         <TouchableOpacity onPress={() => {
             setDarkMode(prevState => !prevState)
-        }} className=' bg-orange-500 w-[40px] rounded-full mt-5 ml-5' >
-            <Text className='font-bold text-center'>{darkmode ? "light" : "dark"}</Text>
+        }} className=' bg-[#8E6CEF] w-[50px] h-6 rounded-full' >
+            <Text className={`${darkmode ? 'text-white' : 'text-black'} font-bold text-center`}>
+                {darkmode ? 'Dark' : 'Light'}
+            </Text>
         </TouchableOpacity>
     )
 }
